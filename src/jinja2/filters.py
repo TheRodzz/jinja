@@ -851,17 +851,19 @@ def do_indent(
 
     if blank:
         rv = (newline + indention).join(s.splitlines())
+        if first:
+            rv = indention + rv
     else:
         lines = s.splitlines()
         rv = lines.pop(0)
+
+        if first and rv:
+            rv = indention + rv
 
         if lines:
             rv += newline + newline.join(
                 indention + line if line else line for line in lines
             )
-
-    if first:
-        rv = indention + rv
 
     return rv
 
